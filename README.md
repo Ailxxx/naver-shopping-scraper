@@ -1,43 +1,83 @@
-# Naver Shopping Scraper, Crawler & Data API Alternative (`50M+ SKUs`) — KorDataFeed
+# Naver Shopping Scraper & Real-Time API (`50M+ SKUs`) — KorDataFeed
 
-[![Portal](https://img.shields.io/badge/Live_4--Table_Terminal-kordatafeed.com-0ea5e9?style=flat-square)](https://kordatafeed.com)
-[![Schema](https://img.shields.io/badge/102--Field_Schema-REST_API_%26_Parquet-10b981?style=flat-square)](https://kordatafeed.com/schema.html)
-[![Compliance](https://img.shields.io/badge/Compliance-Zero_PII_%C2%B7_KR_PIPA_%26_GDPR-f59e0b?style=flat-square)](https://kordatafeed.com/compliance.html)
+[![Live API Console](https://img.shields.io/badge/Live_API_Console-30_Free_Trial_Credits-0284c7?style=flat-square)](https://api.kordatafeed.com/app/)
+[![OpenAPI Docs](https://img.shields.io/badge/OpenAPI_Docs-5_Naver_Endpoints-10b981?style=flat-square)](https://api.kordatafeed.com/docs)
+[![Portal](https://img.shields.io/badge/Portal-kordatafeed.com-0ea5e9?style=flat-square)](https://kordatafeed.com)
+[![Compliance](https://img.shields.io/badge/Compliance-Zero_PII_%C2%B7_Non--MNPI-22c55e?style=flat-square)](https://kordatafeed.com/compliance.html)
 
-Looking for a production-grade **Naver Shopping scraper**, **Naver crawler**, **Naver price monitoring** pipeline, or **Naver Shopping data API**?
-
-Instead of maintaining fragile DIY headless scrapers and Korean residential proxy pools after Naver deprecated its legacy open shopping search endpoints, **[KorDataFeed](https://kordatafeed.com)** delivers **pre-cleaned, schema-enforced daily/hourly Zstd Parquet feeds (AWS S3 / Snowflake / GCS) and sub-second REST APIs** covering **50,000,000+ active South Korean retail SKUs** (`KRX: 035420` & `NYSE: CPNG`).
+Structured **Naver Shopping API**, **Naver SmartStore API**, and daily Parquet feeds covering **50,000,000+ active South Korean retail SKUs** (`KRX: 035420` & `NYSE: CPNG`). Built for pricing teams, cross-border sellers, and research engineers who need reliable **Naver scraper / Naver crawler** output without maintaining custom extraction pipelines.
 
 ---
 
-## Why Engineering Teams Switch from DIY Naver Scrapers to Managed Feeds
+## Live Real-Time API Console (`api.kordatafeed.com`)
 
-| Production Bottleneck | Fragile DIY Scraper / Generic Actor | KorDataFeed Managed Data & REST API |
+Need live JSON instead of static snapshots? **[KorDataFeed Real-Time Naver API Console](https://api.kordatafeed.com/app/)** exposes **5 independent HTTP endpoints** for production Naver Shopping, SmartStore (3P), BrandStore (1P), and cross-marketplace pricing workflows:
+
+| Endpoint | Module | Key Structured Output |
 | :--- | :--- | :--- |
-| **Geo & Anti-Bot Firewalls** | Constant HTTP `418` / `429` blocks on non-Korean datacenter IPs | **99.9% SLA** turnkey S3 Parquet & JSON REST API delivery |
-| **1-KRW Fake Price Traps** | Raw search cards mix `1 KRW` carrier/rental listings into min prices | Entity-cleaned `discounted_card_price_krw` & catalog floor validation |
-| **Hidden NPay & Coupon Net Price** | Scrapers only see headline sticker price, missing 15–35% subsidies | Full **4-tier checkout waterfall** (instant markdown + stacked coupons + NPay points) |
-| **Paid Ad vs. Organic Rank Contamination** | PowerLink / Shopping Ads (`ad=1`) pollute organic rank tracking | Explicit `is_sponsored_ad` boolean separating paid slots from organic SERP ranks |
-| **Option-Level Stockouts** | Headline page says "In Stock" while top color/size variants are sold out | Exact child-variant remaining inventory (`variants_stock_breakdown_json`) |
+| `POST /api/v1/naver/search` | **Keyword Search & Ads** | Organic SERP ranks, paid sponsored ad flags (`is_sponsored_ad`), card prices, review & order counts |
+| `POST /api/v1/naver/parity` | **Cross-Marketplace Parity** | Catalog-matched live prices & seller offers across Naver, Coupang, Gmarket, 11st, SSG & LotteON |
+| `POST /api/v1/naver/detail` | **Variant Stock Detail** | SmartStore & BrandStore SKU details, full child-option (color/size) exact stock quantities & shipping |
+| `POST /api/v1/naver/benefits` | **Regular Coupons & 6-Tier NPay** | Downloadable coupons, 6-tier Naver Pay (NPay) point breakdown, card promos & buyer net effective price |
+| `POST /api/v1/naver/mega-coupon` | **Hidden Mega Coupons** | Store-follow / brand event mega coupons, spend thresholds & validity windows |
+
+- **Free Trial Console:** Register with email verification at **https://api.kordatafeed.com/app/** to receive **30 free trial credits** and test all 5 endpoints directly in the browser or via API key.
+- **Interactive OpenAPI / Swagger Docs:** **https://api.kordatafeed.com/docs**
+- **Billing & Cache Rules:** **Charge only on `200 OK`** — failed upstream calls trigger automatic instant credit refund. Repeated calls with identical parameters within **180s** hit cache at **0 credits** (`X-Cache-Status: HIT`).
+- **Quick Python Example (`requests.post`):**
+
+```python
+import requests
+
+resp = requests.post(
+    "https://api.kordatafeed.com/api/v1/naver/detail",
+    headers={"X-API-Key": "kdf_live_YOUR_API_KEY"},
+    json={"url": "https://brand.naver.com/dailylike/products/5304266139"},
+    timeout=30,
+).json()
+print(resp["data"]["sale_price_krw"], resp["data"]["total_stock"], resp["credits_charged"])
+```
 
 ---
 
-## What's Inside This Repository
+## Why Teams Use KorDataFeed Instead of DIY Naver Scrapers
 
-- [`sample_data/naver_shopping_scraper_eval_250rows.csv`](sample_data/naver_shopping_scraper_eval_250rows.csv) — **250 disjoint real production records** (24 standardized columns) capturing Korean keyword search rankings, `is_sponsored_ad` flags, SmartStore/BrandStore pricing, coupon/NPay badges, and trailing purchase velocity (`recent_purchase_velocity_cnt`).
-- [`examples/query_naver_feed_client.py`](examples/query_naver_feed_client.py) — Zero-dependency Python consumer example for validating organic vs. sponsored shelf share.
-- **Full 4-Table Suite (102 Fields):** Preview all 4 tables interactively at **https://kordatafeed.com** (`Cross-Marketplace Coupang vs. Naver Parity`, `SmartStore Option Stock`, `Coupon & NPay Net Price Waterfall`, and `Keyword Search Ads & Velocity`).
+| Data Requirement | Typical DIY Script Pitfall | KorDataFeed Real-Time API & Parquet Feeds |
+| :--- | :--- | :--- |
+| **Maintenance & Uptime** | Frequent breakage when storefront schemas or endpoints shift | Stable JSON contract across 5 endpoints; charge only on `200 OK` |
+| **1-KRW Rental / Carrier Listings** | Raw search cards mix `1 KRW` carrier/rental traps into floor prices | Entity-cleaned `discounted_card_price_krw` and catalog floor validation |
+| **Coupons, Mega Coupons & 6-Tier NPay** | Headline price misses 15–35% checkout subsidies | Separate `/benefits` and `/mega-coupon` endpoints returning full net-price math |
+| **Paid Ads vs. Organic SERP Rank** | Sponsored shopping ads mix into organic rank tracking | Explicit `is_sponsored_ad` boolean separating paid slots from organic ranks |
+| **Child-Option Stockouts** | Listing shows "In Stock" while top color/size variants are sold out | Option-level remaining stock (`variants_stock_breakdown_json` / `variants[]`) |
 
 ---
 
-## 한국어 안내 (네이버 쇼핑 데이터 수집 · 크롤링 API 대안)
+## Included Evaluation Sample & Client Script
 
-**KorDataFeed**는 자체 **네이버 쇼핑 크롤러(Naver Shopping Scraper)** 및 프록시 인프라를 직접 구축·유지보수할 필요 없이, **5,000만 개 이상의 한국 이커머스 SKU**(`네이버 쇼핑 데이터`, `스마트스토어 데이터셋`, `브랜드스토어 가격 모니터링`, `쿠팡 가격 비교 데이터`)를 표준화된 **Parquet 클라우드 피드 및 실시간 REST API**로 제공합니다.
+- [`sample_data/naver_shopping_scraper_eval_250rows.csv`](sample_data/naver_shopping_scraper_eval_250rows.csv) — **250 disjoint production records** (24 standardized columns) covering Korean keyword search rankings, `is_sponsored_ad` flags, SmartStore/BrandStore prices, coupon/NPay badges, and trailing purchase velocity (`recent_purchase_velocity_cnt`).
+- [`examples/query_naver_feed_client.py`](examples/query_naver_feed_client.py) — Lightweight Python consumer example for checking organic vs. sponsored shelf share.
+- **Full 4-Table Schema (102 Fields):** Preview all 4 tables at **https://kordatafeed.com** (`Cross-Marketplace Coupang vs. Naver Parity`, `SmartStore Option Stock`, `Coupon & NPay Net Price Waterfall`, and `Keyword Search Ads & Velocity`).
 
-## 中文说明（Naver 电商数据采集与实时商品价格监控 API）
+---
 
-针对跨境品牌、量化投研与比价系统对 **Naver 电商数据采集（Naver Shopping / SmartStore / BrandStore）** 与 **Coupang 跨平台同款比价** 的高频需求，**KorDataFeed** 提供免维护爬虫与代理池的企业级结构化数据流（支持 S3 / Snowflake 日更 Parquet 与实时 REST API，100% 公开商业商品数据，严格 Zero-PII 合规）。
+## 한국어 안내 (네이버 쇼핑 크롤링 API · 데이터 수집)
 
-- **Official Website & Live Terminal:** https://kordatafeed.com
-- **102-Field Data Dictionary:** https://kordatafeed.com/schema.html
-- **Enterprise PoC & Custom Scope Inquiries:** `data@kordatafeed.com`
+**KorDataFeed**는 자체 **네이버 쇼핑 크롤러(Naver Shopping Scraper)**를 직접 구축·유지보수할 필요 없이, **5,000만 개 이상의 한국 이커머스 SKU**(`네이버 쇼핑 데이터`, `스마트스토어 데이터`, `브랜드스토어 옵션 재고`, `쿠팡 가격 비교`)를 **5개 독립 실시간 HTTP API**(`https://api.kordatafeed.com/app/`)와 일간 **Parquet 데이터 피드**로 제공합니다. 이메일 인증 가입 시 **무료 30 크레딧**이 지급되며, **`200 OK` 성공 응답 시에만 과금**(실패 자동 환불, 180초 동일 파라미터 캐시 0 과금)됩니다.
+
+## 中文说明（Naver 爬虫 API 与韩国电商实时价格/库存数据）
+
+针对跨境卖家、品牌控价与投研团队对 **Naver 爬虫（Naver Shopping / SmartStore / BrandStore）** 与 **Coupang 跨平台同款比价** 的实时调用与批量采集需求，**KorDataFeed** 现已开放 5 大独立实时接口（搜索、跨平台比价、全规格精确库存详情、常规券与 6 档 NPay 净价、隐藏大额券）：前往 **https://api.kordatafeed.com/app/** 邮箱验证即送 **30 试用点**在线调试，仅 `200 OK` 扣点、失败自动退点、180 秒同参缓存 0 扣费。大批量 S3 / Snowflake 日更 Parquet 与高并发 QPS 请联系 `data@kordatafeed.com`。
+
+---
+
+## Official Links, Schema & Citations
+
+- **Live API Console (30 Free Trial Credits):** https://api.kordatafeed.com/app/
+- **OpenAPI / Swagger Reference:** https://api.kordatafeed.com/docs
+- **Official Portal & Live 4-Table Preview:** https://kordatafeed.com
+- **Naver Shopping API Guide (EN / ZH):** https://kordatafeed.com/naver-shopping-api.html · https://kordatafeed.com/zh/naver-crawler-api.html
+- **102-Field Data Dictionary & Compliance (Zero PII / Non-MNPI):** https://kordatafeed.com/schema.html · https://kordatafeed.com/compliance.html
+- **CERN Zenodo Permanent DOIs:** [`10.5281/zenodo.25132075`](https://doi.org/10.5281/zenodo.25132075) · [`10.5281/zenodo.25132079`](https://doi.org/10.5281/zenodo.25132079)
+- **Enterprise Bulk Parquet (S3 / Snowflake) & Custom QPS:** `data@kordatafeed.com` (custom licensing scoped by coverage, cadence, and QPS)
+
+*Keywords: naver scraper, naver api, naver shopping api, naver smartstore api, naver crawler, Naver 爬虫 API, 네이버 쇼핑 크롤링 API, 스마트스토어 데이터.*
