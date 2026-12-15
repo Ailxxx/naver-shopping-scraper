@@ -4,6 +4,8 @@
 [![OpenAPI Docs](https://img.shields.io/badge/OpenAPI_Docs-5_Naver_Endpoints-10b981?style=flat-square)](https://api.kordatafeed.com/docs)
 [![Portal](https://img.shields.io/badge/Portal-kordatafeed.com-0ea5e9?style=flat-square)](https://kordatafeed.com)
 [![Compliance](https://img.shields.io/badge/Compliance-Zero_PII_%C2%B7_Non--MNPI-22c55e?style=flat-square)](https://kordatafeed.com/compliance.html)
+[![Apify Store](https://img.shields.io/badge/Apify_Store-5_Naver_Actors-ff9013?style=flat-square)](https://apify.com/kordatafeed)
+[![Telegram Bot](https://img.shields.io/badge/Telegram_Bot-Naver_API_Guide-26A5E4?style=flat-square)](https://t.me/navershoppingbot)
 
 Structured **Naver Shopping API**, **Naver SmartStore API**, and daily Parquet feeds covering **50,000,000+ active South Korean retail SKUs** (`KRX: 035420` & `NYSE: CPNG`). Built for pricing teams, cross-border sellers, and research engineers who need reliable **Naver scraper / Naver crawler** output without maintaining custom extraction pipelines.
 
@@ -23,6 +25,8 @@ Need live JSON instead of static snapshots? **[KorDataFeed Real-Time Naver API C
 
 - **Free Trial Console:** Register with email verification at **https://api.kordatafeed.com/app/** to receive **30 free trial credits** and test all 5 endpoints directly in the browser or via API key.
 - **Interactive OpenAPI / Swagger Docs:** **https://api.kordatafeed.com/docs**
+- **Apify Official Store (5 Managed Actors):** Run no-code or scheduled extractions directly at **https://apify.com/kordatafeed**
+- **Telegram Self-Serve Bots & Live Channel:** English Bot **https://t.me/navershoppingbot** · Chinese Bot **https://t.me/naverdatabot** · Live Channel **https://t.me/naver_api_data**
 - **Billing & Cache Rules:** **Charge only on `200 OK`** — failed upstream calls trigger automatic instant credit refund. Repeated calls with identical parameters within **180s** hit cache at **0 credits** (`X-Cache-Status: HIT`).
 - **Quick Python Example (`requests.post`):**
 
@@ -74,6 +78,8 @@ print(resp["data"]["sale_price_krw"], resp["data"]["total_stock"], resp["credits
 
 - **Live API Console (30 Free Trial Credits):** https://api.kordatafeed.com/app/
 - **OpenAPI / Swagger Reference:** https://api.kordatafeed.com/docs
+- **Apify Official Store (5 Naver Actors):** https://apify.com/kordatafeed
+- **Telegram Bots & Live Data Channel:** https://t.me/navershoppingbot (EN) · https://t.me/naverdatabot (ZH) · https://t.me/naver_api_data (Channel)
 - **Official Portal & Live 4-Table Preview:** https://kordatafeed.com
 - **Naver Shopping API Guide (EN / ZH):** https://kordatafeed.com/naver-shopping-api.html · https://kordatafeed.com/zh/naver-crawler-api.html
 - **102-Field Data Dictionary & Compliance (Zero PII / Non-MNPI):** https://kordatafeed.com/schema.html · https://kordatafeed.com/compliance.html
