@@ -1,5 +1,7 @@
 # Naver Shopping Scraper & Real-Time API (`50M+ SKUs`) — KorDataFeed
 
+> 🌐 **Language**: **English** | [**简体中文文档 (README_ZH.md)**](./README_ZH.md)
+
 [![Live API Console](https://img.shields.io/badge/Live_API_Console-30_Free_Trial_Credits-0284c7?style=flat-square)](https://api.kordatafeed.com/app/)
 [![OpenAPI Docs](https://img.shields.io/badge/OpenAPI_Docs-5_Naver_Endpoints-10b981?style=flat-square)](https://api.kordatafeed.com/docs)
 [![Portal](https://img.shields.io/badge/Portal-kordatafeed.com-0ea5e9?style=flat-square)](https://kordatafeed.com)
