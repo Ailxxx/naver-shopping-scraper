@@ -2,7 +2,7 @@
 
 > 🌐 **Language**: [English](./README.md) | **简体中文**
 
-[![在线 API 控制台](https://img.shields.io/badge/API_控制台-注册送_30_免费试用点-0284c7?style=flat-square)](https://api.kordatafeed.com/app/)
+[![在线 API 控制台](https://img.shields.io/badge/API_控制台-注册送_30_免费试用点-0284c7?style=flat-square)](https://api.kordatafeed.com/app/?mode=register&tab=api&lang=zh-CN)
 [![OpenAPI 文档](https://img.shields.io/badge/OpenAPI_文档-5_大独立_Naver_接口-10b981?style=flat-square)](https://api.kordatafeed.com/docs)
 [![Remote MCP](https://img.shields.io/badge/Remote_MCP-Streamable_HTTP-f59e0b?style=flat-square)](https://api.kordatafeed.com/mcp)
 [![官方网站](https://img.shields.io/badge/官方网站-kordatafeed.com-0ea5e9?style=flat-square)](https://kordatafeed.com)
@@ -14,9 +14,34 @@
 
 ---
 
+<!-- KDF_LIVE_BENCHMARK_ZH_START -->
+## 实弹盲测对比 & 快速试用（无惧 2026-07-31 官方 API 停服）
+
+> **2026-07-31 Naver 官方购物 Open API（`shop.json`）停服迁移提醒**：Naver 旧版官方购物搜索接口将于 **2026 年 7 月 31 日**永久停服。**KorDataFeed** 零停服影响，直连替代（精准区分 `is_ad` 广告位与自然排名，无 1,000 条截断上限，完整覆盖 SmartStore/BrandStore 深度字段）。
+
+### 同题实弹盲测对比（真实 `brand.naver.com` 在售 SKU）
+
+基于完全相同的 BrandStore 实盘商品（[`dailylike/5304266139`](https://brand.naver.com/dailylike/products/5304266139) 与 [`popofancy/11314548029`](https://brand.naver.com/popofancy/products/11314548029)）同题盲测对比：
+
+| 生产核心能力 | KorDataFeed（实盘验真） | 常见 Naver 竞品抓取器（同题实测） |
+| :--- | :--- | :--- |
+| **`dailylike` 210 子规格精确库存** | **完整返回 210 / 210 个子规格**（`177` 个在售，逐项 `stock_quantity` 与加价） | **5 家中 0 家返回子规格**（`options: null`、仅汇总库存，或 `brand.naver.com` 直接 `HTTP 404`） |
+| **`popofancy` 隐藏 `알림받기` 下载券** | **完整捕获**（`TALK_FRIEND` 3% 关注领券、满 `20,000 KRW` 门槛、`policy_no` 与有效期） | **5 家中 4 家漏抓**隐藏关注券（店铺数据为空、缺券字段或直接 `404`） |
+| **7 档 NPay 净价 & 原生未清洗报文** | **完整 7 档 NPay 实付净价**（`12,900 -> 10,815 KRW`）+ **`include_raw=true`** 原生报文 0 加价 | 缺失 NPay 分档仅返标价；不支持无损原生上游 JSON 透传 |
+| **计费与稳定性** | **仅 `HTTP 200` 扣费**（失败自动原子退点 · `180s` 同参缓存 `0` 扣费 · Direct API `$0` 启动费） | 高起步费（`$0.005/次`）、`$4.99–$10/1K` 多层叠加收费，或 30 天成功率仅 `65.6%` / 频繁超时 |
+
+### 三大一键接入入口
+
+- 🚀 **Direct REST API 自助控制台（注册送 30 免费试用点 · 0 启动费）**：[https://api.kordatafeed.com/app/?mode=register&tab=api&lang=zh-CN](https://api.kordatafeed.com/app/?mode=register&tab=api&lang=zh-CN)
+- 💳 **Apify Store 按结果计费（`$2.99–$3.99/1K`，`$0.0005` 固定启动费 — 仅为 `$0.005/GB` 竞品的 1/10）**：[https://apify.com/kordatafeed](https://apify.com/kordatafeed)
+- 💬 **日 10 万~100 万+ QPD 批发价 / 发 1 条 SKU 链接 5 秒出原生 JSON 验货**：Telegram [`@shopee_naver_api`](https://t.me/shopee_naver_api) ｜ 邮箱 [`data@kordatafeed.com`](mailto:data@kordatafeed.com)
+<!-- KDF_LIVE_BENCHMARK_ZH_END -->
+
+---
+
 ## 一、实时 API 网关（`https://api.kordatafeed.com`）
 
-前往 **[https://api.kordatafeed.com/app/](https://api.kordatafeed.com/app/)** 邮箱验证注册即送 **30 免费试用点**（免绑卡），直接在线调试或通过 `X-API-Key` 调用以下 5 个独立端点：
+前往 **[https://api.kordatafeed.com/app/?mode=register&tab=api&lang=zh-CN](https://api.kordatafeed.com/app/?mode=register&tab=api&lang=zh-CN)** 邮箱验证注册即送 **30 免费试用点**（免绑卡），直接在线调试或通过 `X-API-Key` 调用以下 5 个独立端点：
 
 | 接口路径（POST） | 模块定位 | 扣点 | 核心返回结构 |
 | :--- | :--- | :---: | :--- |
@@ -87,7 +112,7 @@ print(f"在售规格: {d['variant_in_stock_count']}/{d['variant_total_count']} |
 
 ## 四、官方入口、学术 DOI 存证与企业对接
 
-- **在线 API 控制台（免费 30 试用点）**：[https://api.kordatafeed.com/app/](https://api.kordatafeed.com/app/)
+- **在线 API 控制台（免费 30 试用点）**：[https://api.kordatafeed.com/app/](https://api.kordatafeed.com/app/?mode=register&tab=api&lang=zh-CN)
 - **Swagger / OpenAPI 交互文档**：[https://api.kordatafeed.com/docs](https://api.kordatafeed.com/docs)
 - **Remote MCP Server 开源仓**：[https://github.com/Ailxxx/naver-shopping-mcp-server](https://github.com/Ailxxx/naver-shopping-mcp-server)
 - **官网中文 API 指南 & 官方网站**：[https://kordatafeed.com/zh/naver-crawler-api](https://kordatafeed.com/zh/naver-crawler-api) ｜ [https://kordatafeed.com](https://kordatafeed.com)
